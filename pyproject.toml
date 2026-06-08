@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "Unified Python wrapper for multiple LLM providers (OpenAI, Anthropic, Ollama)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["llm", "openai", "anthropic", "ollama", "ai", "gateway"]
+authors = [
+    { name = "George Enrique V.", email = "georgeenriquev@gmail.com" },
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/georgeenriquev/llm-gateway"
+Repository = "https://github.com/georgeenriquev/llm-gateway"
+Documentation = "https://github.com/georgeenriquev/llm-gateway#readme"
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+anthropic = ["anthropic>=0.30.0"]
+ollama = ["ollama>=0.1.0"]
+all = ["llm-gateway[openai,anthropic,ollama]"]
+
+[project.scripts]
+llm-gateway = "llm_gateway.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_gateway*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
